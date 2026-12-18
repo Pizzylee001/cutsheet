@@ -4,9 +4,7 @@
 
 Built for the **Show Me the Use Case: Fiber Network Product Hackathon** (December 2026).
 
-> **Suggested GitHub Repo Description:** Instant multi-collaborator split-sheet licensing and royalty settlement desk built on Nervos Fiber Network.
->
-> **Suggested GitHub Topics:** `nervos` `ckb` `fiber-network` `payment-channels` `keysend` `royalty-splits` `music-licensing` `creator-economy` `micropayments` `react` `typescript` `vite` `vercel`
+![CutSheet Studio Catalog](docs/screenshots/catalog-desktop.png)
 
 ---
 
@@ -14,19 +12,20 @@ Built for the **Show Me the Use Case: Fiber Network Product Hackathon** (Decembe
 
 1. [The Problem](#the-problem)
 2. [How CutSheet Works](#how-cutsheet-works)
-3. [Why Nervos Fiber Network](#why-nervos-fiber-network)
-4. [System Architecture](#system-architecture)
-5. [Routes and User Workflow](#routes-and-user-workflow)
-6. [Exact Integer-Shannon Split Math](#exact-integer-shannon-split-math)
-7. [Fiber JSON-RPC Integration](#fiber-json-rpc-integration)
-8. [Sandbox Mode vs. Live `fnn` RPC](#sandbox-mode-vs-live-fnn-rpc)
-9. [Quick Start (Local Development)](#quick-start-local-development)
-10. [Connecting a Local Fiber Node (`fnn`)](#connecting-a-local-fiber-node-fnn)
-11. [Deploying to Vercel](#deploying-to-vercel)
-12. [Project Structure](#project-structure)
-13. [Testing and Verification](#testing-and-verification)
-14. [Security, Constraints, and Known Limitations](#security-constraints-and-known-limitations)
-15. [Post-Hackathon Roadmap](#post-hackathon-roadmap)
+3. [Screenshots](#screenshots)
+4. [Why Nervos Fiber Network](#why-nervos-fiber-network)
+5. [System Architecture](#system-architecture)
+6. [Routes and User Workflow](#routes-and-user-workflow)
+7. [Exact Integer-Shannon Split Math](#exact-integer-shannon-split-math)
+8. [Fiber JSON-RPC Integration](#fiber-json-rpc-integration)
+9. [Sandbox Mode vs. Live `fnn` RPC](#sandbox-mode-vs-live-fnn-rpc)
+10. [Quick Start (Local Development)](#quick-start-local-development)
+11. [Connecting a Local Fiber Node (`fnn`)](#connecting-a-local-fiber-node-fnn)
+12. [Deploying to Vercel](#deploying-to-vercel)
+13. [Project Structure](#project-structure)
+14. [Testing and Verification](#testing-and-verification)
+15. [Security, Constraints, and Known Limitations](#security-constraints-and-known-limitations)
+16. [Post-Hackathon Roadmap](#post-hackathon-roadmap)
 
 ---
 
@@ -52,6 +51,35 @@ CutSheet turns an agreed split sheet into an automated settlement rail at checko
 3. **Fan out instant `keysend` payouts:** Once the invoice confirms `Paid`, CutSheet computes exact integer-Shannon payouts with `BigInt` (zero floating-point drift) and dispatches spontaneous Fiber `send_payment` calls (`keysend: true`) with `custom_records` TLV metadata to every collaborator.
 4. **Recover safely from offline collaborators (`/ledger`):** Online collaborators settle immediately. Any unreachable peer lands in a persistent retry queue so the studio can retry only the missed leg later without double-paying settled collaborators, then export the full ledger as CSV or JSON.
 5. **Issue a printable License & Split Certificate (`/licenses/:code`):** The buyer receives a verifiable certificate linking licensee name, project title, commercial rights tier, master SHA-256 fingerprint, buyer Fiber payment hash, and every collaborator payout leg.
+
+---
+
+## Screenshots
+
+### 1. Studio Catalog (`/`)
+Overview of active studio releases, 10,000-BPS collaborator split bars, total settled CKB volume, and the queued-leg indicator in the header.
+
+![Studio Catalog](docs/screenshots/catalog-desktop.png)
+
+### 2. Publish Split-Sheet Release (`/releases/new`)
+Interactive 10,000-BPS collaborator allocator, Fiber node pubkey validation, browser Web Crypto SHA-256 master file dropzone, and commercial tier pricing.
+
+![Publish Split-Sheet Release](docs/screenshots/new-release-desktop.png)
+
+### 3. Public Release Storefront & Fiber Checkout (`/releases/:id`)
+Zero-CDN Web Audio stem previewer, license tier picker, Fiber invoice + 21x21 SVG fingerprint, optional sandbox offline-peer test toggle, and Live Split-Fanout Cascade.
+
+![Release Storefront Checkout](docs/screenshots/storefront-desktop.png)
+
+### 4. Collaborator Payout Ledger & Idempotent Retry (`/ledger`)
+Per-leg payout history with status filters, safe single-leg retry for offline peers without double-paying settled collaborators, and CSV/JSON audit exports.
+
+![Collaborator Payout Ledger](docs/screenshots/ledger-desktop.png)
+
+### 5. Commercial License & Split Certificate (`/licenses/:code`)
+Printable commercial license binding licensee identity, rights tier, SHA-256 master fingerprint, buyer Fiber payment hash, and every collaborator's payout leg.
+
+![Commercial License and Split Certificate](docs/screenshots/certificate-desktop.png)
 
 ---
 
@@ -164,6 +192,8 @@ Because Vercel serves static frontend bundles without a background Fiber daemon,
 Requirements: **Node.js 22+** (verified on Node 24).
 
 ```bash
+git clone https://github.com/Pizzylee001/cutsheet.git
+cd cutsheet
 npm install
 npm test          # Run 7 automated unit tests (split math, TLV, Fiber RPC, idempotent retry)
 npm run dev       # Start Vite dev server at http://localhost:5173
@@ -194,10 +224,9 @@ Full setup steps and a 2-minute demo shot list live in [docs/LOCAL-FNN-RUNBOOK.m
 
 `vercel.json` is preconfigured with History API SPA rewrites and immutable caching for self-hosted fonts in `public/fonts/`.
 
-1. Push this repository to GitHub.
-2. Open Vercel -> **Add New Project** -> import the repository.
-3. Keep the Vite defaults (`Build Command: npm run build`, `Output Directory: dist`).
-4. Click **Deploy**. No environment variables or secrets are required.
+1. Open Vercel -> **Add New Project** -> import `Pizzylee001/cutsheet`.
+2. Keep the Vite defaults (`Build Command: npm run build`, `Output Directory: dist`).
+3. Click **Deploy**. No environment variables or secrets are required.
 
 ---
 
@@ -205,7 +234,7 @@ Full setup steps and a 2-minute demo shot list live in [docs/LOCAL-FNN-RUNBOOK.m
 
 ```text
 cutsheet/
-├── DESIGN.md                        # Approved design system and normative tokens
+├── DESIGN.md                        # Design system and normative tokens
 ├── README.md                        # Project documentation and setup guide
 ├── index.html                       # App entry HTML
 ├── package.json                     # Dependencies and npm scripts
@@ -218,7 +247,8 @@ cutsheet/
 │   └── fnn-cors-proxy.mjs           # Local 127.0.0.1 allow-listed CORS bridge for fnn RPC
 ├── docs/
 │   ├── LOCAL-FNN-RUNBOOK.md         # Local fnn testnet setup and 2-minute demo script
-│   └── CKBOOST-SUBMISSION.md        # Quest 2 (15 subtasks) and Quest 3 (4 subtasks) guide
+│   ├── CKBOOST-SUBMISSION.md        # Quest 2 (15 subtasks) and Quest 3 (4 subtasks) guide
+│   └── screenshots/                 # Desktop screenshots of all 5 routes
 ├── src/
 │   ├── App.tsx                      # History API router, live Pudge probe, error boundary
 │   ├── main.tsx                     # React mount
