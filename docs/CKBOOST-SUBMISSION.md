@@ -2,7 +2,7 @@
 
 **Before you submit on CKBoost:**
 1. Read through every answer below and tweak any phrasing so it sounds completely natural in your own voice (the hackathon rules explicitly prohibit submitting unedited AI-generated text).
-2. Replace the bracketed placeholders `[YOUR_VERCEL_URL]`, `[YOUR_GITHUB_REPO_URL]`, `[YOUR_DEMO_VIDEO_URL]`, and `[YOUR_TEAM_NAME]` with your live links.
+2. Replace the remaining bracketed placeholders `[YOUR_VERCEL_URL]`, `[YOUR_DEMO_VIDEO_URL]`, and `[YOUR_TEAM_NAME]` with your live links (your GitHub repo URL `https://github.com/Pizzylee001/cutsheet` is already filled in).
 3. Do not upload screenshots directly into CKBoost text boxes; if you want to reference screenshots, link to them inside your GitHub repository.
 
 ---
@@ -114,7 +114,7 @@ CutSheet is an instant multi-collaborator split-sheet licensing and royalty sett
 
 ## 3. Hosted demo / interface and testing instructions
 - **Live Hosted App (Vercel):** `[YOUR_VERCEL_URL]`
-- **Source Code Repository (GitHub):** `[YOUR_GITHUB_REPO_URL]`
+- **Source Code Repository (GitHub):** `https://github.com/Pizzylee001/cutsheet`
 
 **Quick 60-Second Test Guide (No Node Required, Sandbox Mode):**
 1. Open `[YOUR_VERCEL_URL]` to view the **Catalog** (`/`). Note the live `1 queued leg` badge in the top navigation showing a pre-seeded partial settlement.
@@ -125,7 +125,7 @@ CutSheet is an instant multi-collaborator split-sheet licensing and royalty sett
 6. Visit **New Release** (`/releases/new`) to test the 10,000-BPS validator and drop any local file into the browser Web Crypto SHA-256 hasher.
 
 **Testing Against a Real Local `fnn` Testnet Node:**
-1. Clone `[YOUR_GITHUB_REPO_URL]`, run `npm install`, and run `npm test` (verifies all 7 integer-Shannon math, Fiber RPC builder, and idempotent retry tests).
+1. Clone `https://github.com/Pizzylee001/cutsheet`, run `npm install`, and run `npm test` (verifies all 7 integer-Shannon math, Fiber RPC builder, and idempotent retry tests).
 2. Run a local CKB Testnet `fnn` node on `http://127.0.0.1:8227` and start the allow-listed bridge with `npm run rpc-proxy`.
 3. Click **Sandbox · Connect fnn RPC** in the CutSheet top bar, switch to **Live `fnn` RPC** (`http://127.0.0.1:8787`), and click **Test Connection**.
 
